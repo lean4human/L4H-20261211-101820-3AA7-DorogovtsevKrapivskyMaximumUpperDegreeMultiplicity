@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-101820-3AA7-DorogovtsevKrapivskyMaximumUpperDegreeMultiplicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $C_n$ be the generation-$n$ complex defined below. A $d$-simplex is a face $\\tau\\in C_n$ with $|\\tau|=d+1$. Its upper degree is the number of $(d+1)$-simplices containing it.\n$$\nk_n(\\tau)=\\#\\{\\,\\rho\\in C_n:\\tau\\subseteq\\rho,\\ |\\rho|=|\\tau|+1\\,\\}.\n$$\nFor $0\\le d<n$, let $M^{(d)}(n)$ be the maximum of $k_n(\\tau)$ over the $d$-simplices of $C_n$. Let $D^{(d)}(k,n)$ count the $d$-simplices in $C_n$ whose upper degree is $k$.\n\nDoes the following identity hold for every choice of labels described below and all integers $n,d$ with $n\\ge 1$ and $0\\le d<n$?\n$$\nD^{(d)}\\bigl(M^{(d)}(n),n\\bigr)=d+2.\n$$\n\nThe paper prints $n\\ge 1$ after Equation Fifty-Seven. The degree arrays used there cover the dimensions below the top dimension. At $d=n$, the unique $n$-simplex has upper degree zero, so the actual multiplicity is one. In particular, the equation fails at the top dimension even in generation one.",
+          "title": "Dorogovtsev–Krapivsky conjecture on the multiplicity of the maximum upper degree",
+          "value": "Determine how many simplices attain the maximum upper degree in each dimension below the top dimension of every positive generation of the unconstrained deterministic model."
+        },
+        "zh": {
+          "statement": "设 $C_n$ 是下方定义的第 $n$ 代复形。恰有 $d+1$ 个顶点的面 $\\tau\\in C_n$ 是一个 $d$ 维单形。它的上度是包含它的 $(d+1)$ 维单形的个数。\n$$\nk_n(\\tau)=\\#\\{\\,\\rho\\in C_n:\\tau\\subseteq\\rho,\\ |\\rho|=|\\tau|+1\\,\\}.\n$$\n当 $0\\le d<n$ 时，记 $M^{(d)}(n)$ 为第 $n$ 代所有 $d$ 维单形的上度最大值，记 $D^{(d)}(k,n)$ 为第 $n$ 代上度恰为 $k$ 的 $d$ 维单形的个数。\n\n对下述任意标签选取及所有满足 $n\\ge 1$、$0\\le d<n$ 的整数 $n,d$，下式是否成立？\n$$\nD^{(d)}\\bigl(M^{(d)}(n),n\\bigr)=d+2.\n$$\n\n论文在式五十七后印出的条件是 $n\\ge 1$。该猜想所依据的上度数组只涵盖低于顶维的各维。当 $d=n$ 时，唯一的 $n$ 维单形的上度为零，因此实际重数为一。即使在第一代，把公式用于顶维也会得到错误的结论。",
+          "title": "Dorogovtsev–Krapivsky 最大上度重数猜想",
+          "value": "确定无约束确定性单纯复形在每个正代数、每个低于顶维的维数中，有多少单形达到该维的最大上度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. N. Dorogovtsev",
+          "P. L. Krapivsky"
+        ],
+        "locator": "Section Two, subsection C, page six, Equation Fifty-Seven and the conjecture sentence following Equation Fifty-Eight.",
+        "path": "README.md",
+        "prior_credit": "Dorogovtsev and Krapivsky formulated the conjecture from degree arrays computed through generation eight. Their stated count of top-dimensional simplices gives the separate top-dimensional boundary case.",
+        "revision": "6f154a3fff84054819617752c604b32d8090dd53",
+        "sha256": "c91004b41acee875159d7e38b698feda72679fbf9e8714483a16ec020951019a"
+      },
+      "state": "preparing",
+      "target_digest": "ba13d3ebae9add4265682f21eb8138727b5909978a63703462ab0bc4ee794e10"
+    }
+  }
 }
