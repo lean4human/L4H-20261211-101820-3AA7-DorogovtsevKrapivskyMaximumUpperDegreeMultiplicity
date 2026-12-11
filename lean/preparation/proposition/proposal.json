@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Choose labels $v(s,\\sigma)\\in V$ that are distinct for distinct pairs $(s,\\sigma)$ of a natural-number step and a finite vertex set and that all differ from $v_0$.",
+      "id": "fresh-vertex-labels",
+      "lean_fragment": "  ∀ (V : Type) [DecidableEq V] (v₀ : V) (v : ℕ → Finset V → V),\n    Function.Injective (Function.uncurry v) → (∀ s σ, v s σ ≠ v₀) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $C_0=\\{\\{v_0\\}\\}$. At step $s+1$, give each nonempty face $\\sigma$ of $C_s$ its own fresh vertex. Keep all earlier faces, and include the face obtained by adjoining the fresh vertex to each subset of $\\sigma$, including the empty subset.\n$$\nC_{s+1}=C_s\\cup\\bigcup_{\\sigma\\in C_s}\n\\bigl\\{\\,\\{v(s+1,\\sigma)\\}\\cup\\beta:\\beta\\subseteq\\sigma\\,\\bigr\\}.\n$$\nThe members of each $C_s$ are nonempty finite vertex sets.",
+      "id": "initial-face-and-growth",
+      "lean_fragment": "      let complexAt : ℕ → Finset (Finset V) :=\n        Nat.rec (motive := fun _ => Finset (Finset V)) {{v₀}}\n          (fun s previous =>\n            previous ∪ previous.biUnion (fun σ =>\n              σ.powerset.image (fun β => insert (v (s + 1) σ) β)))\n      let complex := complexAt n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C_n$ be the generation-$n$ complex defined below. A $d$-simplex is a face $\\tau\\in C_n$ with $|\\tau|=d+1$. Its upper degree is the number of $(d+1)$-simplices containing it.\n$$\nk_n(\\tau)=\\#\\{\\,\\rho\\in C_n:\\tau\\subseteq\\rho,\\ |\\rho|=|\\tau|+1\\,\\}.\n$$",
+      "id": "face-dimension-and-upper-degree",
+      "lean_fragment": "      let complex := complexAt n\n      let faces := complex.filter (fun τ => τ.card = d + 1)\n      let upperDegree (τ : Finset V) : ℕ :=\n        (complex.filter (fun ρ => τ ⊆ ρ ∧ ρ.card = τ.card + 1)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following identity hold for every choice of labels described below and all integers $n,d$ with $n\\ge 1$ and $0\\le d<n$?",
+      "id": "generation-and-dimension-range",
+      "lean_fragment": "    ∀ n d : ℕ, 1 ≤ n → d < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0\\le d<n$, let $M^{(d)}(n)$ be the maximum of $k_n(\\tau)$ over the $d$-simplices of $C_n$. Let $D^{(d)}(k,n)$ count the $d$-simplices in $C_n$ whose upper degree is $k$.",
+      "id": "attained-maximum-and-multiplicity",
+      "lean_fragment": "      let faces := complex.filter (fun τ => τ.card = d + 1)\n      let upperDegree (τ : Finset V) : ℕ :=\n        (complex.filter (fun ρ => τ ⊆ ρ ∧ ρ.card = τ.card + 1)).card\n      ∃ maximum : ℕ,\n        (∃ τ ∈ faces, upperDegree τ = maximum) ∧\n        (∀ τ ∈ faces, upperDegree τ ≤ maximum) ∧\n        (faces.filter (fun τ => upperDegree τ = maximum)).card = d + 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following identity hold for every choice of labels described below and all integers $n,d$ with $n\\ge 1$ and $0\\le d<n$?\n$$\nD^{(d)}\\bigl(M^{(d)}(n),n\\bigr)=d+2.\n$$",
+      "id": "exact-maximum-multiplicity",
+      "lean_fragment": "      ∃ maximum : ℕ,\n        (∃ τ ∈ faces, upperDegree τ = maximum) ∧\n        (∀ τ ∈ faces, upperDegree τ ≤ maximum) ∧\n        (faces.filter (fun τ => upperDegree τ = maximum)).card = d + 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6f154a3fff84054819617752c604b32d8090dd53",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture predicts that at every positive generation and in each dimension below the top dimension, exactly two more faces than the dimension attain that dimension's maximum upper degree. This includes vertices.",
+      "credit": "S. N. Dorogovtsev and P. L. Krapivsky proposed the conjecture in Deterministic simplicial complexes in 2025, in Section Two, subsection C, at Equation Fifty-Seven. They inferred it from data through generation eight. Their growth model also supplies the separate top-dimensional case.",
+      "motivation": "The upper degree measures how many simplices of the next dimension contain a face. Counting the faces that attain the largest upper degree adds information beyond the list of distinct upper degrees.",
+      "statement": "Let $C_n$ be the generation-$n$ complex defined below. A $d$-simplex is a face $\\tau\\in C_n$ with $|\\tau|=d+1$. Its upper degree is the number of $(d+1)$-simplices containing it.\n$$\nk_n(\\tau)=\\#\\{\\,\\rho\\in C_n:\\tau\\subseteq\\rho,\\ |\\rho|=|\\tau|+1\\,\\}.\n$$\nFor $0\\le d<n$, let $M^{(d)}(n)$ be the maximum of $k_n(\\tau)$ over the $d$-simplices of $C_n$. Let $D^{(d)}(k,n)$ count the $d$-simplices in $C_n$ whose upper degree is $k$.\n\nDoes the following identity hold for every choice of labels described below and all integers $n,d$ with $n\\ge 1$ and $0\\le d<n$?\n$$\nD^{(d)}\\bigl(M^{(d)}(n),n\\bigr)=d+2.\n$$\n\nThe paper prints $n\\ge 1$ after Equation Fifty-Seven. The degree arrays used there cover the dimensions below the top dimension. At $d=n$, the unique $n$-simplex has upper degree zero, so the actual multiplicity is one. In particular, the equation fails at the top dimension even in generation one.",
+      "title": "Dorogovtsev–Krapivsky conjecture on the multiplicity of the maximum upper degree"
+    },
+    "zh": {
+      "contribution": "猜想断言，在无约束模型中，从第一代起，在每个低于顶维的维数中，取得本维最大上度的面恰比维数多二个。顶点属于所考察的范围。",
+      "credit": "S. N. Dorogovtsev 和 P. L. Krapivsky 在二〇二五年《确定性单纯复形》第二节 C 小节的式五十七提出该猜想，依据是截至第八代的计算。由同文的增长规则可单独确定顶维情形。",
+      "motivation": "一个面的上度是包含它的高一维单形的个数。记录有多少个面取得最大上度，能补充互异上度列表省略的重数信息。",
+      "statement": "设 $C_n$ 是下方定义的第 $n$ 代复形。恰有 $d+1$ 个顶点的面 $\\tau\\in C_n$ 是一个 $d$ 维单形。它的上度是包含它的 $(d+1)$ 维单形的个数。\n$$\nk_n(\\tau)=\\#\\{\\,\\rho\\in C_n:\\tau\\subseteq\\rho,\\ |\\rho|=|\\tau|+1\\,\\}.\n$$\n当 $0\\le d<n$ 时，记 $M^{(d)}(n)$ 为第 $n$ 代所有 $d$ 维单形的上度最大值，记 $D^{(d)}(k,n)$ 为第 $n$ 代上度恰为 $k$ 的 $d$ 维单形的个数。\n\n对下述任意标签选取及所有满足 $n\\ge 1$、$0\\le d<n$ 的整数 $n,d$，下式是否成立？\n$$\nD^{(d)}\\bigl(M^{(d)}(n),n\\bigr)=d+2.\n$$\n\n论文在式五十七后印出的条件是 $n\\ge 1$。该猜想所依据的上度数组只涵盖低于顶维的各维。当 $d=n$ 时，唯一的 $n$ 维单形的上度为零，因此实际重数为一。即使在第一代，把公式用于顶维也会得到错误的结论。",
+      "title": "Dorogovtsev–Krapivsky 最大上度重数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-101820-3AA7-DorogovtsevKrapivskyMaximumUpperDegreeMultiplicity",
+  "review_scope": {
+    "boundary_cases": "The seed at generation zero fixes the recursion. At generation one the only considered dimension is zero. The top dimension has one face of upper degree zero, and higher dimensions have no faces.",
+    "correspondence": {
+      "conclusion": "The number of simplices attaining the maximal upper degree in the fixed dimension equals that dimension plus two.",
+      "correspondence": "The dimension and degree filters give the paper's objects, the witness and bound determine its maximum, and the final filter counts the faces at that degree. The positive proposition is the identity the paper asks about.",
+      "definitions": "Lean uses a finite family of nonempty finite vertex sets at every step, counts immediate cofaces by containment and size, and counts each distinct face that reaches the attained maximum.",
+      "hypotheses": "The label conditions guarantee freshness, starting from a single seed. The growth rule applies to each existing face. Generation is positive and dimension ranges from zero to one below that generation.",
+      "reviewer": "site-review-JYF27TMswVsyo0jK_qs80URbaMnJsLpeMoMGu6CNGNc",
+      "scope": "The non-top-dimensional restriction comes from the source arrays and is disclosed in both languages. The codimension-specific full arrays and the second-largest multiplicity are separate assertions.",
+      "source_statement": "Equation Fifty-Seven on page six of the first arXiv version predicts the multiplicity of the largest upper degree. The authors explicitly call it a conjecture in the sentence after Equation Fifty-Eight."
+    },
+    "dependencies": "The mathematical definitions are supplied by the original paper and expressed with Mathlib finite-set and natural-number operations. Equation Thirty-Four supplies distinct values and omits multiplicities.",
+    "domains": "Labels are drawn from a type with decidable equality, faces and generations are finite sets, and all time, dimension, degree and multiplicity values are natural numbers.",
+    "nonvacuity": "Countably infinite labels allow the fresh naming convention. The top simplex contains faces in every allowed dimension, so the finite class of upper degrees is nonempty and its maximum is attained.",
+    "preparer": "site-publication-6f154a3fff84054819617752c604b32d8090dd53",
+    "reviewer": "site-review-JYF27TMswVsyo0jK_qs80URbaMnJsLpeMoMGu6CNGNc",
+    "source_sha256": "c91004b41acee875159d7e38b698feda72679fbf9e8714483a16ec020951019a",
+    "target_digest": "ba13d3ebae9add4265682f21eb8138727b5909978a63703462ab0bc4ee794e10"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. N. Dorogovtsev",
+      "P. L. Krapivsky"
+    ],
+    "locator": "Section Two, subsection C, page six, Equation Fifty-Seven and the conjecture sentence following Equation Fifty-Eight.",
+    "path": "README.md",
+    "prior_credit": "Dorogovtsev and Krapivsky formulated the conjecture from degree arrays computed through generation eight. Their stated count of top-dimensional simplices gives the separate top-dimensional boundary case.",
+    "revision": "6f154a3fff84054819617752c604b32d8090dd53",
+    "sha256": "c91004b41acee875159d7e38b698feda72679fbf9e8714483a16ec020951019a"
+  },
+  "source_digest": "c91004b41acee875159d7e38b698feda72679fbf9e8714483a16ec020951019a",
+  "sources": {
+    "README.md": {
+      "sha256": "c91004b41acee875159d7e38b698feda72679fbf9e8714483a16ec020951019a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [DecidableEq V] (v₀ : V) (v : ℕ → Finset V → V),\n    Function.Injective (Function.uncurry v) → (∀ s σ, v s σ ≠ v₀) →\n    ∀ n d : ℕ, 1 ≤ n → d < n →\n      let complexAt : ℕ → Finset (Finset V) :=\n        Nat.rec (motive := fun _ => Finset (Finset V)) {{v₀}}\n          (fun s previous =>\n            previous ∪ previous.biUnion (fun σ =>\n              σ.powerset.image (fun β => insert (v (s + 1) σ) β)))\n      let complex := complexAt n\n      let faces := complex.filter (fun τ => τ.card = d + 1)\n      let upperDegree (τ : Finset V) : ℕ :=\n        (complex.filter (fun ρ => τ ⊆ ρ ∧ ρ.card = τ.card + 1)).card\n      ∃ maximum : ℕ,\n        (∃ τ ∈ faces, upperDegree τ = maximum) ∧\n        (∀ τ ∈ faces, upperDegree τ ≤ maximum) ∧\n        (faces.filter (fun τ => upperDegree τ = maximum)).card = d + 2\n",
+    "state": "preparing",
+    "target_digest": "ba13d3ebae9add4265682f21eb8138727b5909978a63703462ab0bc4ee794e10"
+  },
+  "target_id": "proposition"
+}

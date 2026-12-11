@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The total labeling also covers time zero, the empty set, and sets that never occur. None of those unused pairs is needed by the recurrence.",
+      "clause": "fresh-vertex-labels",
+      "conclusion": "Each actual parent receives its own fresh vertex at its step, and the conjecture is required for every labeling satisfying the displayed conditions.",
+      "definitions": "Uncurrying the labeling function turns the step and parent into one pair. Injectivity gives distinct labels for distinct pairs.",
+      "dependencies": "The same labeling is used throughout the recursive growth, enabling every generated vertex to be traced to its time and parent.",
+      "hypotheses": "The second premise excludes the seed from the image of the labeling function. Together these hypotheses give a fresh vertex at each actual use.",
+      "nonvacuity": "A countably infinite label type admits an injection of pairs of naturals and finite subsets into the labels other than the seed.",
+      "quantifiers": "The target quantifies over a vertex type with decidable equality, a seed vertex, and a labeling function on every natural step and finite vertex set.",
+      "scope_and_credit": "The authors describe adding new vertices. The manuscript spells out a total naming convention, which preserves the unlabeled growth process.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The seed is the only face at time zero. In the first generation this recursion produces two vertices and their joining edge.",
+      "clause": "initial-face-and-growth",
+      "conclusion": "Finite union retains all old faces and adds every new face prescribed by the paper, including the fresh singleton from the empty subset.",
+      "definitions": "The initial value is a singleton complex containing the singleton seed face. The powerset image inserts the step's fresh label in every subset.",
+      "dependencies": "The recursive definition uses natural-number recursion, finite union, powerset, image and insertion, all available through Mathlib.",
+      "hypotheses": "The only step inputs are the previous finite complex and the labels from the outer premises. No dimension cutoff limits the parent faces.",
+      "nonvacuity": "The seed persists through every union and every newly inserted vertex yields a nonempty face. Thus no empty face enters this encoding.",
+      "quantifiers": "At each natural successor step the construction visits every face of the preceding finite complex and every subset of that face.",
+      "scope_and_credit": "The growth rule is the authors' unconstrained model in Section Two, subsection A, using finite vertex sets to represent faces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a vertex the degree counts incident edges. Size increase forces the containment to be proper and excludes higher codimensions.",
+      "clause": "face-dimension-and-upper-degree",
+      "conclusion": "The cardinality of the coface filter equals the number of distinct faces one dimension higher that contain the chosen face.",
+      "definitions": "A face of dimension d has one more vertex than d. Its immediate cofaces contain it and have exactly one further vertex.",
+      "dependencies": "Both filters use the same recursively constructed generation. Finite subset and cardinality supply the only coface tests.",
+      "hypotheses": "Membership in the generation and the cardinality test select the faces under discussion. No orientation or order is imposed on vertices.",
+      "nonvacuity": "The first generation has two vertices and a single edge, so each vertex has one coface that satisfies both tests.",
+      "quantifiers": "The dimension filter ranges over the faces of the generation in question. For each chosen face the degree counts candidates from that same generation.",
+      "scope_and_credit": "This is the upper degree defined in the authors' introduction. It counts immediate cofaces, with vertices giving ordinary graph degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unique top-dimensional face has degree zero and multiplicity one. Above the top dimension there are no faces, while generation zero lies outside the printed range.",
+      "clause": "generation-and-dimension-range",
+      "conclusion": "The asserted multiplicity is required throughout the non-top-dimensional range used for the upper degree arrays, including dimension zero.",
+      "definitions": "The natural-number dimension already rules out negative values. On the stated bounds the natural and integer readings of the indices agree.",
+      "dependencies": "The paper's top-face statement and Appendix A determine the contextual range. The Lean implications express its two numerical premises.",
+      "hypotheses": "Lean requires one to be at most the generation and the dimension to be strictly smaller. The manuscript discloses the latter bound explicitly.",
+      "nonvacuity": "Every allowed dimension occurs among the nonempty subfaces of the generation's top simplex, and the first allowed pair is generation one and dimension zero.",
+      "quantifiers": "The target universally quantifies over the generation and the dimension as natural numbers. It includes every positive generation and every smaller dimension.",
+      "scope_and_credit": "Equation Fifty-Seven prints only the generation bound. The frozen manuscript makes the non-top-dimensional range inferred from the authors' arrays explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The attained-maximum condition precludes an arbitrary upper bound. Distinct faces of equal degree each contribute separately to the final cardinality.",
+      "clause": "attained-maximum-and-multiplicity",
+      "conclusion": "Both attainment and the universal bound identify the actual maximum. Filtering faces by equality to it gives the actual multiplicity of that degree.",
+      "definitions": "The maximum must be attained by some face and dominate all upper degrees of that dimension. The multiplicity counts faces whose degree equals it.",
+      "dependencies": "Maximum is specified internally by attainment and upper bound. The target uses the face filter directly for multiplicity.",
+      "hypotheses": "The dimension filter selects exactly the relevant finite class of faces. The source range ensures the class contains faces.",
+      "nonvacuity": "A nonempty finite set of natural upper degrees has a maximum attained by some face. First-generation vertices provide a concrete instance.",
+      "quantifiers": "After fixing a valid generation and dimension, the target quantifies existentially over a natural maximum and universally over qualifying faces for its upper bound.",
+      "scope_and_credit": "The paper defines its maximum in the paragraph before Equation Thirty-Five and its multiplicities before Equation Forty-Seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The vertex case demands two maximizers. The largest permitted dimension is one below the top dimension, where the predicted count is the generation plus one.",
+      "clause": "exact-maximum-multiplicity",
+      "conclusion": "The final equality asserts exactly the dimension plus two maximizing faces. This formalizes the positive side of the question posed in the manuscript.",
+      "definitions": "The final finite cardinality counts distinct simplices of the specified dimension that attain the same maximal upper degree.",
+      "dependencies": "This obligation uses the upper-degree function, the dimension filter and the attained maximum with its universal upper bound.",
+      "hypotheses": "The equality is asserted under the seed and fresh-label premises and the positive generation and non-top-dimensional bounds.",
+      "nonvacuity": "In generation one the two vertices attain the maximum degree one, so the first allowed dimension has the predicted multiplicity two.",
+      "quantifiers": "For each legal labeling, generation and dimension the maximum witness is local to that instance, and the cardinality equation must hold for every instance.",
+      "scope_and_credit": "Dorogovtsev and Krapivsky conjecture the identity after Equation Fifty-Eight. Equation Fifty-Eight concerns the second largest distinct degree and is a separate assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "30237d071b274e722f9a1fe68465bce9956cdd0d12c876b477846b605a2cce08",
+  "repository": "lean4human/L4H-20261211-101820-3AA7-DorogovtsevKrapivskyMaximumUpperDegreeMultiplicity",
+  "reviewer_operation": "site-review-JYF27TMswVsyo0jK_qs80URbaMnJsLpeMoMGu6CNGNc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses anchor the labeling, growth, dimension and coface definitions, quantified range, attained maximum, and exact multiplicity in the frozen manuscript and Lean target. Section Two A and the introduction define the model and upper degree. Section Two C defines the maximum and multiplicity before Equations Thirty-Five and Forty-Seven and poses Equation Fifty-Seven as a conjecture after Equation Fifty-Eight. The finite arrays in Section Two C and Appendix A, together with the unique top face after Equation Twelve, justify the explicit non-top-dimensional range. Every permitted dimension is included, with dimension zero covered. Other degree values and the separate second-largest multiplicity remain outside this particular assertion.",
+  "source_digest": "c91004b41acee875159d7e38b698feda72679fbf9e8714483a16ec020951019a",
+  "target_id": "proposition"
+}

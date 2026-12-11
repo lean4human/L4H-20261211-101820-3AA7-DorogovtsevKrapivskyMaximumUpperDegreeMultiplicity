@@ -24,6 +24,30 @@
           "value": "确定无约束确定性单纯复形在每个正代数、每个低于顶维的维数中，有多少单形达到该维的最大上度。"
         }
       },
+      "review": {
+        "boundary_cases": "The seed at generation zero fixes the recursion. At generation one the only considered dimension is zero. The top dimension has one face of upper degree zero, and higher dimensions have no faces.",
+        "correspondence": {
+          "conclusion": "The number of simplices attaining the maximal upper degree in the fixed dimension equals that dimension plus two.",
+          "correspondence": "The dimension and degree filters give the paper's objects, the witness and bound determine its maximum, and the final filter counts the faces at that degree. The positive proposition is the identity the paper asks about.",
+          "definitions": "Lean uses a finite family of nonempty finite vertex sets at every step, counts immediate cofaces by containment and size, and counts each distinct face that reaches the attained maximum.",
+          "hypotheses": "The label conditions guarantee freshness, starting from a single seed. The growth rule applies to each existing face. Generation is positive and dimension ranges from zero to one below that generation.",
+          "reviewer": "site-review-JYF27TMswVsyo0jK_qs80URbaMnJsLpeMoMGu6CNGNc",
+          "scope": "The non-top-dimensional restriction comes from the source arrays and is disclosed in both languages. The codimension-specific full arrays and the second-largest multiplicity are separate assertions.",
+          "source_statement": "Equation Fifty-Seven on page six of the first arXiv version predicts the multiplicity of the largest upper degree. The authors explicitly call it a conjecture in the sentence after Equation Fifty-Eight."
+        },
+        "dependencies": "The mathematical definitions are supplied by the original paper and expressed with Mathlib finite-set and natural-number operations. Equation Thirty-Four supplies distinct values and omits multiplicities.",
+        "domains": "Labels are drawn from a type with decidable equality, faces and generations are finite sets, and all time, dimension, degree and multiplicity values are natural numbers.",
+        "evidence": {
+          "audit_sha256": "ef5730b78bdaab33ecae2e980fd3fa1ba6ae210a02fd0b49a5adb1c7ce1b345b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "30237d071b274e722f9a1fe68465bce9956cdd0d12c876b477846b605a2cce08"
+        },
+        "nonvacuity": "Countably infinite labels allow the fresh naming convention. The top simplex contains faces in every allowed dimension, so the finite class of upper degrees is nonempty and its maximum is attained.",
+        "preparer": "site-publication-6f154a3fff84054819617752c604b32d8090dd53",
+        "reviewer": "site-review-JYF27TMswVsyo0jK_qs80URbaMnJsLpeMoMGu6CNGNc",
+        "source_sha256": "c91004b41acee875159d7e38b698feda72679fbf9e8714483a16ec020951019a",
+        "target_digest": "ba13d3ebae9add4265682f21eb8138727b5909978a63703462ab0bc4ee794e10"
+      },
       "source": {
         "authors": [
           "S. N. Dorogovtsev",
@@ -35,7 +59,7 @@
         "revision": "6f154a3fff84054819617752c604b32d8090dd53",
         "sha256": "c91004b41acee875159d7e38b698feda72679fbf9e8714483a16ec020951019a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ba13d3ebae9add4265682f21eb8138727b5909978a63703462ab0bc4ee794e10"
     }
   }
